@@ -9,8 +9,6 @@
 
   <ItemGroup>
     <Folder Include="Modeller\" />
-    <Folder Include="Arayuzler\" />
-    <Folder Include="Hatalar\" />
     <Folder Include="Servisler\" />
   </ItemGroup>
 
