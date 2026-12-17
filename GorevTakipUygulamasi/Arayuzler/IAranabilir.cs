@@ -2,6 +2,6 @@
 {
     public interface IAranabilir
     {
-        bool EslesiyorMu(string anahtarKelime);
+        bool Eslesir(string metin);
     }
 }

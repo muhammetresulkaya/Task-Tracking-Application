@@ -1,5 +1,4 @@
 ﻿using System;
-using GorevTakipUygulamasi.Arayuzler;
 using GorevTakipUygulamasi.Hatalar;
 
 namespace GorevTakipUygulamasi.Modeller
@@ -11,49 +10,44 @@ namespace GorevTakipUygulamasi.Modeller
         Yuksek = 3
     }
 
-    public class Gorev : IAranabilir
+    public class Gorev : IsKalemi
     {
-        public int Id { get; set; }
-        public string Baslik { get; set; }
-        public string Aciklama { get; set; }
-        public OncelikSeviyesi Oncelik { get; set; }
-        public bool TamamlandiMi { get; set; }
-        public DateTime OlusturulmaTarihi { get; set; }
+        public OncelikSeviyesi Oncelik { get; }
 
-        public Gorev(int id, string baslik, string aciklama, OncelikSeviyesi oncelik)
+        public Gorev(string baslik, string aciklama, OncelikSeviyesi oncelik, DateTime? olusturmaTarihi = null)
+            : base(baslik, aciklama, olusturmaTarihi)
         {
-            if (string.IsNullOrWhiteSpace(baslik))
-                throw new GecersizIslemException("Görev başlığı boş bırakılamaz.");
+            if (!Enum.IsDefined(typeof(OncelikSeviyesi), oncelik))
+                throw new GecersizIslemException("Geçersiz öncelik seviyesi.");
 
-            Id = id;
-            Baslik = baslik.Trim();
-            Aciklama = aciklama?.Trim() ?? string.Empty;
             Oncelik = oncelik;
-            TamamlandiMi = false;
-            OlusturulmaTarihi = DateTime.Now;
         }
 
-        public void Tamamla()
+        public override int TeslimSuresiGun()
         {
-            if (TamamlandiMi)
-                throw new GecersizIslemException("Bu görev zaten tamamlanmış.");
-
-            TamamlandiMi = true;
+            return Oncelik switch
+            {
+                OncelikSeviyesi.Yuksek => 3,
+                OncelikSeviyesi.Orta => 7,
+                OncelikSeviyesi.Dusuk => 14,
+                _ => 14
+            };
         }
 
-        public bool EslesiyorMu(string anahtarKelime)
+        public override bool Eslesir(string metin)
         {
-            if (string.IsNullOrWhiteSpace(anahtarKelime))
+            if (base.Eslesir(metin))
+                return true;
+
+            if (string.IsNullOrWhiteSpace(metin))
                 return false;
 
-            return Baslik.Contains(anahtarKelime, StringComparison.OrdinalIgnoreCase) ||
-                   Aciklama.Contains(anahtarKelime, StringComparison.OrdinalIgnoreCase);
+            return Oncelik.ToString().Contains(metin, StringComparison.OrdinalIgnoreCase);
         }
 
         public override string ToString()
         {
-            string durum = TamamlandiMi ? "[X]" : "[ ]";
-            return $"{durum} #{Id} | {Baslik} (Öncelik: {Oncelik}) - {Aciklama}";
+            return $"{base.ToString()} | Öncelik: {Oncelik} | Süre: {TeslimSuresiGun()} gün";
         }
     }
 }
