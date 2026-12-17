@@ -11,8 +11,8 @@ Görev ve Proje Takip Uygulaması — Bir yazılım ekibinin tek bir projedeki i
 ## Çalıştırma Adımları
 1. Depoyu bilgisayarına klonla veya indir:
    ```bash
-   git clone [https://github.com/muhammetresulkaya/Task-Tracking-Application.git](https://github.com/muhammetresulkaya/Task-Tracking-Application.git)
-   ```
+git clone https://github.com/muhammetresulkaya/Task-Tracking-Application.git
+```
 2. `GorevTakipUygulamasi.slnx` dosyasını Visual Studio ile aç (veya proje klasöründe komut satırı aç).
 3. .NET 8 veya üzeri SDK ile uygulamayı çalıştır:
 dotnet run --project GorevTakipUygulamasi
