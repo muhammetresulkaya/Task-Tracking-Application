@@ -1,4 +1,4 @@
-# Görev ve Proje Takip Uygulaması
+<img width="1487" height="843" alt="image" src="https://github.com/user-attachments/assets/3a76daa1-1ebe-4c8d-a145-01a08b164b6d" /><img width="1487" height="843" alt="image" src="https://github.com/user-attachments/assets/29ce108a-ff6b-4c0d-9d4f-cdbfa5ca2bd5" /># Görev ve Proje Takip Uygulaması
 
 Nesne Yönelimli Programlama Dönem Ödevi kapsamında geliştirilen C# konsol uygulamasıdır.
 
@@ -11,7 +11,7 @@ Görev ve Proje Takip Uygulaması — Bir yazılım ekibinin tek bir projedeki i
 ## Çalıştırma Adımları
 1. Depoyu bilgisayarına klonla veya indir:
    ```bash
-git clone https://github.com/muhammetresulkaya/Task-Tracking-Application.git
+git clone [https://github.com/muhammetresulkaya/Task-Tracking-Application.git](https://github.com/muhammetresulkaya/Task-Tracking-Application.git)
 ```
 2. `GorevTakipUygulamasi.slnx` dosyasını Visual Studio ile aç (veya proje klasöründe komut satırı aç).
 3. .NET 8 veya üzeri SDK ile uygulamayı çalıştır:
