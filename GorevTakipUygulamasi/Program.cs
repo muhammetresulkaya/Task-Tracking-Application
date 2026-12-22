@@ -127,6 +127,9 @@ namespace GorevTakipUygulamasi
                 case "1":
                     Console.Write("Öncelik (1: Düşük, 2: Orta, 3: Yüksek): ");
                     int oncelikSayi = TamSayiOku();
+                    if (!Enum.IsDefined(typeof(OncelikSeviyesi), oncelikSayi))
+                        throw new GecersizIslemException("Öncelik yalnızca 1 (Düşük), 2 (Orta) veya 3 (Yüksek) olabilir.");
+
                     var oncelik = (OncelikSeviyesi)oncelikSayi;
                     var gorev = proje.IsKalemiEkle(new Gorev(baslik, aciklama, oncelik));
                     Console.WriteLine($"Görev eklendi: {gorev}");
@@ -236,7 +239,8 @@ namespace GorevTakipUygulamasi
             foreach (var isKalemi in gecikenler)
             {
                 string calisanAd = isKalemi.AtananCalisan != null ? isKalemi.AtananCalisan.AdSoyad : "Atanmadı";
-                Console.WriteLine($"Tür: {isKalemi.GetType().Name} | Başlık: {isKalemi.Baslik} | Son Tarih: {isKalemi.SonTarih:dd.MM.yyyy} | Atanan: {calisanAd}");
+                int gecikenGun = Math.Max(1, (DateTime.Now.Date - isKalemi.SonTarih.Date).Days);
+                Console.WriteLine($"Tür: {isKalemi.GetType().Name} | Başlık: {isKalemi.Baslik} | Son Tarih: {isKalemi.SonTarih:dd.MM.yyyy} ({gecikenGun} gün gecikti) | Atanan: {calisanAd}");
             }
         }
 
